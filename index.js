@@ -32,7 +32,6 @@ require('./autoresponse')(client);
 require('./emotion')(client);
 require('./blacklist')(client);
 require('./afk')(client);
-require('./chatbot')(client);
 
 // BỘ ĐỊNH TUYẾN LỆNH XACT (EVENT & GIVEAWAY)
 const { handleActivityCommand, initActivityData } = require('./activity');

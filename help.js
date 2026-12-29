@@ -49,8 +49,8 @@ module.exports = (client) => {
             value: 'help_role'
           },
           {
-            label: '4. Tiện Ích, Voice, AFK & Chatbot AI',
-            description: 'Xem Avatar/Banner, treo Voice, AFK, chat với bot...',
+            label: '4. Tiện Ích, Voice & AFK',
+            description: 'Xem Avatar/Banner, treo Voice, AFK...',
             value: 'help_profile'
           },
           {
@@ -130,13 +130,12 @@ module.exports = (client) => {
           );
       } else if (selected === 'help_profile') {
         embed
-          .setTitle('4. Tiện Ích, Voice, AFK & Chatbot AI')
+          .setTitle('4. Tiện Ích, Voice & AFK')
           .setDescription(
             '• `xavt` hoặc `xcheck [@user]`: Xem Avatar & Banner (Server / Global).\n' +
             '• `xjoin` / `xjoinv` / `xout`: Gọi bot vào / rời phòng Voice.\n' +
             '• `xafk [lý_do]`: Bật trạng thái AFK.\n' +
-            '• `xbot <nội_dung>`: Trò chuyện với Chatbot AI (hoặc reply tin nhắn bot).\n' +
-            '• `xbot on` / `xbot off`: Bật / tắt Chatbot ở kênh hiện tại (Admin).\n\n'
+            '\n'
           );
       } else if (selected === 'help_stats') {
         embed
