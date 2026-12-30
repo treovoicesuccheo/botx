@@ -62,7 +62,7 @@ module.exports = (client) => {
       if (command === 'listcam') {
         if (!isGAAdmin(message.member)) return message.reply('❌ **Bạn không có quyền!**');
         if (serverBlacklist.length === 0) return message.reply('❌ Danh sách từ cấm của server này đang trống.');
-        const embed = new EmbedBuilder().setTitle('❌ Danh Sách Từ Cấm (Blacklist)').setDescription(serverBlacklist.map((w, i) => `**${i + 1}.** \`${w}\``).join('\n')).setColor(0xED4245);
+        const embed = new EmbedBuilder().setTitle('❌ Danh Sách Từ Cấm (Blacklist)').setDescription(serverBlacklist.map((w, i) => `**${i + 1}.** \`${w}\``).join('\n')).setColor(0xAEE7FF);
         return message.reply({ embeds: [embed] });
       }
     }
@@ -75,7 +75,7 @@ module.exports = (client) => {
           try {
             await message.delete();
             await message.member.timeout(5 * 60 * 1000, `Sử dụng từ ngữ bị cấm (Auto-Mod)`);
-            const warnEmbed = new EmbedBuilder().setTitle('❌ Xử Lý Vi Phạm Auto-Mod').setDescription(`<@${message.author.id}> đã bị **MUTE 5 PHÚT** và xóa tin nhắn do cố tình sử dụng từ khóa bị cấm!`).setColor(0xED4245);
+            const warnEmbed = new EmbedBuilder().setTitle('❌ Xử Lý Vi Phạm Auto-Mod').setDescription(`<@${message.author.id}> đã bị **MUTE 5 PHÚT** và xóa tin nhắn do cố tình sử dụng từ khóa bị cấm!`).setColor(0xAEE7FF);
             const warnMsg = await message.channel.send({ embeds: [warnEmbed] });
             setTimeout(() => warnMsg.delete().catch(() => {}), 15000);
           } catch (err) {

@@ -86,11 +86,11 @@ module.exports = (client) => {
     if (validParticipants.length === 0 && riggedList.length === 0) {
       if (msg.embeds && msg.embeds[0]) {
         const endedEmbed = EmbedBuilder.from(msg.embeds[0]).setDescription(
-          msg.embeds[0].description.replace(/(❌ \*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, '❌ **Còn lại:** Tiệc đã kết thúc')
+          msg.embeds[0].description.replace(/(❌ \*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, '❌ **Kết thúc:** Đã kết thúc')
         );
         await msg.edit({ embeds: [endedEmbed] }).catch(() => {});
       }
-      await channel.send('˚₊‧⊹ ❌ Dạ tiệc kết thúc, món quà vẫn còn nằm lại trên bàn tiệc…. ⊹‧₊˚').catch(() => {});
+      await channel.send('Giveaway đã kết thúc. Không có người tham gia hợp lệ.').catch(() => {});
       return;
     }
 
@@ -99,12 +99,12 @@ module.exports = (client) => {
 
     if (msg.embeds && msg.embeds[0]) {
       const endedEmbed = EmbedBuilder.from(msg.embeds[0]).setDescription(
-        msg.embeds[0].description.replace(/(❌ \*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, `❌ **Còn lại:** Tiệc đã kết thúc\n❌ **Người trúng:** ${winnerMentions}`)
+        msg.embeds[0].description.replace(/(❌ \*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, `❌ **Kết thúc:** Đã kết thúc\n❌ **Người trúng:** ${winnerMentions}`)
       );
       await msg.edit({ embeds: [endedEmbed] }).catch(() => {});
     }
 
-    await channel.send(`˚₊‧⊹ ❌ Rượu vang được nâng lên, xin chúc mừng ${winnerMentions} đã trở thành chủ nhân của món quà __**${gaData.prize}**__ ⊹‧₊˚`).catch(() => {});
+    await channel.send(`Chúc mừng ${winnerMentions} đã trúng **${gaData.prize}**.`).catch(() => {});
   }
 
   function scheduleGiveaway(gaData) {
@@ -184,15 +184,15 @@ module.exports = (client) => {
 
       for (let i = 0; i < gaAmount; i++) {
         const gaEmbed = new EmbedBuilder()
-          .setTitle('WINE GIVEAWAY')
+          .setTitle('GIVEAWAY')
           .setDescription(
             `❌ Một ly vang đỏ, một món quà dành cho vị khách hữu duyên.\n\n` +
-            `**Chủ Tiệc:** <@${message.author.id}>\n` +
-            `**Điều kiện:** ${roleRequirement ? `<@&${roleRequirement.id}>` : 'Everyone'}\n` +
-            `**Phần quà:** ${prize}\n` +
-            `**Còn lại:** <t:${Math.floor(endsAt / 1000)}:R>`
+            `**Người tạo:** <@${message.author.id}>\n` +
+            `**Yêu cầu:** ${roleRequirement ? `<@&${roleRequirement.id}>` : 'Everyone'}\n` +
+            `**Phần thưởng:** ${prize}\n` +
+            `**Kết thúc:** <t:${Math.floor(endsAt / 1000)}:R>`
           )
-          .setColor(0xC7A9C9);
+          .setColor(0xAEE7FF);
 
         if (config.GA_THUMBNAIL) gaEmbed.setThumbnail(config.GA_THUMBNAIL);
         if (config.GA_GIF) gaEmbed.setImage(config.GA_GIF);
@@ -256,12 +256,12 @@ module.exports = (client) => {
           if (repliedMsg.embeds[0]) {
             const newEmbed = EmbedBuilder.from(repliedMsg.embeds[0]);
             if (newEmbed.data.description) {
-              const newDesc = newEmbed.data.description.replace(/(❌ \*\*Còn lại:\*\*|\*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, '**Còn lại:** Tiệc đã kết thúc');
+              const newDesc = newEmbed.data.description.replace(/(❌ \*\*Còn lại:\*\*|\*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, '**Kết thúc:** Đã kết thúc');
               newEmbed.setDescription(newDesc);
             }
             await repliedMsg.edit({ embeds: [newEmbed] });
           }
-          return message.channel.send('˚₊‧⊹ Dạ tiệc kết thúc, món quà vẫn còn nằm lại trên bàn tiệc…. ⊹‧₊˚');
+          return message.channel.send('Giveaway đã kết thúc. Không có người tham gia hợp lệ.');
         }
 
         const winners = pickWinners(participants, winnerCount);
@@ -270,13 +270,13 @@ module.exports = (client) => {
         if (repliedMsg.embeds.length > 0) {
           const newEmbed = EmbedBuilder.from(repliedMsg.embeds[0]);
           if (newEmbed.data.description) {
-            const newDesc = newEmbed.data.description.replace(/(❌ \*\*Còn lại:\*\*|\*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, `**Còn lại:** Tiệc đã kết thúc\n**Người trúng:** ${winnerMentions}`);
+            const newDesc = newEmbed.data.description.replace(/(❌ \*\*Còn lại:\*\*|\*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, `**Kết thúc:** Đã kết thúc\n**Người trúng:** ${winnerMentions}`);
             newEmbed.setDescription(newDesc);
           }
           await repliedMsg.edit({ embeds: [newEmbed] });
         }
 
-        return message.channel.send(`˚₊‧⊹ Rượu vang được nâng lên, xin chúc mừng ${winnerMentions} đã trở thành chủ nhân của món quà __**${prizeName}**__ ⊹‧₊˚`);
+        return message.channel.send(`Chúc mừng ${winnerMentions} đã trúng **${prizeName}**.`);
       } catch (err) {
         return message.reply('❌ Lỗi kết thúc Giveaway!');
       }

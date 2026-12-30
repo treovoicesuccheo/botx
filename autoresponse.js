@@ -61,7 +61,7 @@ module.exports = (client) => {
       }
       serverResponses[keyword] = { text: responseText || "", image: attachment ? attachment.url : null };
       saveDB();
-      const embed = new EmbedBuilder().setTitle('❌ Đã thêm Auto Response').setDescription(`• **Từ khóa:** \`${keyword}\`\n• **Trả lời:** ${responseText || "*(Chỉ có ảnh)*"}`).setColor(0x2ECC71);
+      const embed = new EmbedBuilder().setTitle('❌ Đã thêm Auto Response').setDescription(`• **Từ khóa:** \`${keyword}\`\n• **Trả lời:** ${responseText || "*(Chỉ có ảnh)*"}`).setColor(0xAEE7FF);
       if (attachment) embed.setImage(attachment.url);
       return message.channel.send({ embeds: [embed] });
     }
@@ -80,7 +80,7 @@ module.exports = (client) => {
       if (!isGAAdmin(message.member)) return message.reply('❌ **Bạn không có quyền sử dụng lệnh này!**');
       const keywords = Object.keys(serverResponses);
       if (keywords.length === 0) return message.reply('❌ Server này chưa có câu trả lời tự động nào.');
-      const listEmbed = new EmbedBuilder().setTitle('❌ Danh sách Auto Response').setColor(0xC7A9C9).setTimestamp();
+      const listEmbed = new EmbedBuilder().setTitle('❌ Danh sách Auto Response').setColor(0xAEE7FF).setTimestamp();
       let description = '';
       keywords.forEach((kw, index) => {
         const res = serverResponses[kw];

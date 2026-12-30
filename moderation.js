@@ -62,7 +62,7 @@ module.exports = (client) => {
 
     // ================= LỆNH CLEAR =================
     if (command === 'clear') {
-      if (!isGAAdmin(message.member)) return message.reply(' **Hong xóa cho cậu đâu**');
+      if (!isGAAdmin(message.member)) return message.reply('Không có quyền sử dụng lệnh này.');
 
       let messagesToDelete = [];
       let totalFetched = 0;
@@ -73,7 +73,7 @@ module.exports = (client) => {
         let found = false;
 
         messagesToDelete.push(message);
-        const waitMsg = await message.channel.send('Đợi bé xíu');
+        const waitMsg = await message.channel.send('Đang quét tin nhắn...');
 
         while (totalFetched < 500 && !found) {
           const fetchLimit = Math.min(100, 500 - totalFetched);
@@ -95,7 +95,7 @@ module.exports = (client) => {
 
         if (!found) {
           await waitMsg.delete().catch(() => {});
-          return message.reply('Nhiều quá, bé hong xóa hết được :<');
+          return message.reply('Vượt quá giới hạn 500 tin nhắn.');
         }
 
         await waitMsg.delete().catch(() => {});
@@ -105,7 +105,7 @@ module.exports = (client) => {
           return message.reply(' **Cú pháp:** `xclear <1-500>`');
         }
         if (amount > 500) {
-          return message.reply(' ** Bé chỉ xóa được tối đa 500 tin nhắn thui ạ **');
+          return message.reply('Chỉ có thể xóa tối đa 500 tin nhắn một lần.');
         }
 
         let lastId = message.id;
@@ -136,7 +136,7 @@ module.exports = (client) => {
           }
         }
 
-        const confirm = await message.channel.send(`Bé xóa xong rui nha, tận ${Math.max(0, deletedCount - 1)} tin nhắn lận đó!**`);
+        const confirm = await message.channel.send(`Đã xóa ${Math.max(0, deletedCount - 1)} tin nhắn.`);
         setTimeout(() => confirm.delete().catch(() => {}), 3000);
       } catch (err) {
         console.error(err);
@@ -160,7 +160,7 @@ module.exports = (client) => {
       const reason = args.slice(argsShift + 1).join(' ') || 'Không có lý do';
       try {
         await targetUser.timeout(durationMs, reason);
-        const embed = new EmbedBuilder().setAuthor({ name: '❌ MUTE', iconURL: message.guild.iconURL({ dynamic: true }) }).setDescription(`• **Phạt:** <@${targetUser.id}>\n• **Thời gian:** \`${formatTimeLeft(durationMs)}\`\n• **Lý do:** ${reason}`).setColor(0xC7A9C9);
+        const embed = new EmbedBuilder().setAuthor({ name: '❌ MUTE', iconURL: message.guild.iconURL({ dynamic: true }) }).setDescription(`• **Phạt:** <@${targetUser.id}>\n• **Thời gian:** \`${formatTimeLeft(durationMs)}\`\n• **Lý do:** ${reason}`).setColor(0xAEE7FF);
         return message.channel.send({ embeds: [embed] });
       } catch (err) { message.reply('❌ Không thể Mute người này!'); }
     }
@@ -173,7 +173,7 @@ module.exports = (client) => {
       const reason = args.slice(argsShift).join(' ') || 'Không có lý do';
       try {
         await targetUser.timeout(null, reason);
-        const embed = new EmbedBuilder().setAuthor({ name: '❌ UNMUTE', iconURL: message.guild.iconURL({ dynamic: true }) }).setDescription(`• **Gỡ Mute:** <@${targetUser.id}>\n• **Lý do:** ${reason}`).setColor(0x2ECC71);
+        const embed = new EmbedBuilder().setAuthor({ name: '❌ UNMUTE', iconURL: message.guild.iconURL({ dynamic: true }) }).setDescription(`• **Gỡ Mute:** <@${targetUser.id}>\n• **Lý do:** ${reason}`).setColor(0xAEE7FF);
         return message.channel.send({ embeds: [embed] });
       } catch (err) { message.reply('❌ Không thể Unmute người này!'); }
     }
@@ -191,7 +191,7 @@ module.exports = (client) => {
       const reason = args.slice(argsShift).join(' ') || 'Không có lý do';
       try {
         await targetUser.ban({ reason });
-        const embed = new EmbedBuilder().setAuthor({ name: '❌ BAN', iconURL: message.guild.iconURL({ dynamic: true }) }).setDescription(`• **Bị Ban:** <@${targetUser.id}>\n• **Lý do:** ${reason}`).setColor(0xED4245);
+        const embed = new EmbedBuilder().setAuthor({ name: '❌ BAN', iconURL: message.guild.iconURL({ dynamic: true }) }).setDescription(`• **Bị Ban:** <@${targetUser.id}>\n• **Lý do:** ${reason}`).setColor(0xAEE7FF);
         return message.channel.send({ embeds: [embed] });
       } catch (err) { message.reply('❌ Không thể Ban người này!'); }
     }
@@ -217,7 +217,7 @@ module.exports = (client) => {
         const embed = new EmbedBuilder()
           .setAuthor({ name: '❌ UNBAN', iconURL: message.guild.iconURL({ dynamic: true }) })
           .setDescription(`• **Đã Gỡ Ban:** <@${userId}> (\`${banInfo.user.tag}\`)\n• **Lý do:** ${reason}`)
-          .setColor(0x2ECC71);
+          .setColor(0xAEE7FF);
         return message.channel.send({ embeds: [embed] });
       } catch (err) {
         console.error('Lỗi xunban:', err);

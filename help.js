@@ -18,60 +18,49 @@ module.exports = (client) => {
 
     if (command === 'help') {
       if (!isGAAdmin(message.member)) {
-        return message.reply('❌ **Bạn không có quyền sử dụng bảng trợ giúp này!**');
+        return message.reply('Bạn không có quyền xem bảng lệnh.');
       }
 
       const authorId = message.author.id;
 
       const mainEmbed = new EmbedBuilder()
-        .setTitle('Bảng trợ giúp lệnh Bot')
-        .setDescription('Cậu chọn một mục bên dưới để xem chi tiết nha\n\n')
-        .setColor(0xC7A9C9)
+        .setTitle('Danh sách lệnh')
+        .setDescription('Chọn một mục bên dưới để xem hướng dẫn sử dụng.')
+        .setColor(0xAEE7FF)
         .setFooter({ text: `Yêu cầu bởi ${message.member.displayName}` });
 
       const selectMenu = new StringSelectMenuBuilder()
         .setCustomId(`help_menu_${authorId}`)
-        .setPlaceholder(' Danh mục ')
+        .setPlaceholder('Chọn danh mục lệnh')
         .addOptions([
           {
-            label: '1. Quản Trị & Kiểm Moderation',
-            description: 'Xóa tin nhắn, mute, ban, unban, chặn từ khóa...',
+            label: '1. Quản trị',
+            description: 'Xóa tin nhắn, mute, ban, unban, lọc từ khóa',
             value: 'help_mod'
           },
           {
-            label: '2. Hệ Thống Giveaway & Hoạt Động (GA / Event)',
-            description: 'Tạo, kết thúc, reroll GA và bảng hoạt động xact...',
+            label: '2. Giveaway & Hoạt động',
+            description: 'Tạo, kết thúc, reroll Giveaway và quản lý xact',
             value: 'help_ga'
           },
           {
-            label: '3. Lối Tắt Role, Gacha & Auto Response',
-            description: 'Lưu/cấp role, quay gacha role, phản hồi tự động...',
+            label: '3. Role & Phản hồi tự động',
+            description: 'Lưu, cấp/gỡ role nhanh và Auto Response',
             value: 'help_role'
           },
           {
-            label: '4. Tiện Ích, Voice & AFK',
-            description: 'Xem Avatar/Banner, treo Voice, AFK...',
+            label: '4. Tiện ích',
+            description: 'Xem Avatar/Banner, treo Voice và AFK',
             value: 'help_profile'
           },
           {
-            label: '5. Thống Kê & Claim GA',
-            description: 'Thống kê biến động thành viên, check claim GA...',
+            label: '5. Thống kê',
+            description: 'Biến động thành viên và kiểm tra lịch sử trúng GA',
             value: 'help_stats'
-          },
-          {
-            label: '6. Hệ Thống Cảm Xúc & Roleplay',
-            description: 'Các lệnh cảm xúc và tương tác vui nhộn...',
-            value: 'help_emotion'
-          },
-          {
-            label: '7. Mini-Game & Cờ Bạc (Xu)',
-            description: 'Xem xu, điểm danh, Kéo Búa Bao, Dò Mìn 3x3, Vòng Quay...',
-            value: 'help_gambling'
           }
         ]);
 
       const row = new ActionRowBuilder().addComponents(selectMenu);
-
       return message.channel.send({ embeds: [mainEmbed], components: [row] });
     }
   });
@@ -82,89 +71,83 @@ module.exports = (client) => {
 
     try {
       const ownerId = interaction.customId.split('_')[2];
-
       if (interaction.user.id !== ownerId) {
         return interaction.reply({
-          content: '❌ **Bạn không phải người dùng lệnh nên không thể tương tác với menu này!**',
+          content: 'Chỉ người gọi lệnh mới có thể thao tác trên menu này.',
           ephemeral: true
         });
       }
 
       const selected = interaction.values[0];
-      const embed = new EmbedBuilder().setColor(0xC7A9C9);
+      const embed = new EmbedBuilder().setColor(0xAEE7FF);
 
       if (selected === 'help_mod') {
         embed
-          .setTitle('1. Quản Trị & Kiểm Moderation')
+          .setTitle('1. Quản trị')
           .setDescription(
-            '• `xclear <1-500>` (hoặc Reply): Xóa tin nhắn hàng loạt.\n' +
-            '• `xmute <@user> <thời_gian> [lý_do]`: Timeout người dùng.\n' +
-            '• `xunmute <@user> [lý_do]`: Gỡ timeout người dùng.\n' +
-            '• `xban <@user> [lý_do]`: Cấm người dùng khỏi server.\n' +
-            '• `xunban <user_id> [lý_do]`: Gỡ ban người dùng theo ID.\n' +
-            '• `xcam <từ>` / `xuncam <từ>` / `xlistcam`: Quản lý từ cấm (tự xóa tin & mute 5p).\n\n'
+            '• `xclear <1-500>` (hoặc Reply): Xóa tin nhắn hàng loạt.
+' +
+            '• `xmute <@user> <thời_gian> [lý_do]`: Timeout thành viên.
+' +
+            '• `xunmute <@user> [lý_do]`: Gỡ timeout.
+' +
+            '• `xban <@user> [lý_do]`: Ban thành viên.
+' +
+            '• `xunban <user_id> [lý_do]`: Gỡ ban theo ID.
+' +
+            '• `xcam <từ>` / `xuncam <từ>` / `xlistcam`: Quản lý danh sách từ cấm.'
           );
       } else if (selected === 'help_ga') {
         embed
-          .setTitle('2. Hệ Thống Giveaway & Hoạt Động')
+          .setTitle('2. Giveaway & Hoạt động')
           .setDescription(
-            '• `xga [@Role] <số_người> <thời_gian> <số_lượng> <quà>`: Tạo Giveaway.\n' +
-            '• `xend` (Reply tin GA): Kết thúc Giveaway sớm.\n' +
-            '• `xfend` (Reply tin GA): Ép kết thúc GA bị kẹt.\n' +
-            '• `xgarr` / `xreroll` (Reply tin GA): Chọn lại người trúng giải.\n' +
-            '• `xact`: Xem danh sách Event & Giveaway đang hoạt động của server.\n' +
-            '• `xactev <nội_dung> <đường_dẫn>`: Thêm Event vào bảng `xact` (Admin).\n' +
-            '• `xactga <nội_dung> <đường_dẫn>`: Thêm Giveaway vào bảng `xact` (Admin).\n' +
-            '• `xactxoa <nội_dung>`: Xóa Event hoặc Giveaway khỏi bảng `xact` (Admin).\n\n'
+            '• `xga [@Role] <số_người> <thời_gian> <số_lượng> <quà>`: Tạo Giveaway.
+' +
+            '• `xend` (Reply tin GA): Kết thúc Giveaway sớm.
+' +
+            '• `xfend` (Reply tin GA): Ép kết thúc GA bị kẹt.
+' +
+            '• `xgarr` / `xreroll` (Reply tin GA): Chọn lại người trúng.
+' +
+            '• `xact`: Xem danh sách Event & Giveaway đang mở.
+' +
+            '• `xactev <nội_dung> <link>`: Thêm Event vào `xact`.
+' +
+            '• `xactga <nội_dung> <link>`: Thêm Giveaway vào `xact`.
+' +
+            '• `xactxoa <nội_dung>`: Xóa mục khỏi `xact`.'
           );
       } else if (selected === 'help_role') {
         embed
-          .setTitle('3. Lối Tắt Role, Gacha & Auto Response')
+          .setTitle('3. Role & Phản hồi tự động')
           .setDescription(
-            '• `xluu <@&role> <từ_khóa>`: Lưu lối tắt role.\n' +
-            '• `xadd <@user> <từ_khóa>` / `xxoa <@user> <từ_khóa>`: Cấp / gỡ role nhanh.\n' +
-            '• `xlistrole` / `xdelrole <từ_khóa>`: Xem / xóa lối tắt role.\n' +
-            '• `xrdrole`: Quay Gacha nhận Royal Role.\n' +
-            '• `xres <từ_khóa> _ <nội_dung>`: Thêm Auto Response.\n' +
-            '• `xdelres <từ_khóa>` / `xlistres`: Xóa / xem danh sách Auto Response.\n\n'
+            '• `xluu <@&role> <từ_khóa>`: Lưu lối tắt role.
+' +
+            '• `xadd <@user> <từ_khóa>` / `xxoa <@user> <từ_khóa>`: Cấp / gỡ role nhanh.
+' +
+            '• `xlistrole` / `xdelrole <từ_khóa>`: Xem / xóa lối tắt role.
+' +
+            '• `xres <từ_khóa> _ <nội_dung>`: Thêm Auto Response.
+' +
+            '• `xdelres <từ_khóa>` / `xlistres`: Xóa / xem danh sách Auto Response.'
           );
       } else if (selected === 'help_profile') {
         embed
-          .setTitle('4. Tiện Ích, Voice & AFK')
+          .setTitle('4. Tiện ích')
           .setDescription(
-            '• `xavt` hoặc `xcheck [@user]`: Xem Avatar & Banner (Server / Global).\n' +
-            '• `xjoin` / `xjoinv` / `xout`: Gọi bot vào / rời phòng Voice.\n' +
-            '• `xafk [lý_do]`: Bật trạng thái AFK.\n' +
-            '\n'
+            '• `xavt` hoặc `xcheck [@user]`: Xem Avatar & Banner (Server / Global).
+' +
+            '• `xjoin` / `xjoinv` / `xout`: Vào / rời kênh thoại.
+' +
+            '• `xafk [lý_do]`: Bật trạng thái AFK.'
           );
       } else if (selected === 'help_stats') {
         embed
-          .setTitle('5. Thống Kê & Claim GA')
+          .setTitle('5. Thống kê')
           .setDescription(
-            '• `xstats [1|3|7|30]`: Xem thống kê biến động thành viên.\n' +
-            '• `xclaim <@user>`: Quét lịch sử trúng GA trong 24h qua.\n\n'
-          );
-      } else if (selected === 'help_emotion') {
-        embed
-          .setTitle('6. Hệ Thống Cảm Xúc')
-          .setDescription('• Form : `x<lệnh> [@tag] [nội_dung_muốn_nói]`\n*Ví dụ: `xom @nguoi_do` hoặc `xom @nguoi_do cậu ngon quá`*')
-          .addFields(
-            { name: ' Cảm xúc ', value: '`xhon`, `xom`, `xanui`, `xkhohieu`, `xbuon`, `xdaukho`, `xmet`, `xhoanghot`' },
-            { name: ' Hành động ', value: '`xtat+`, `xdam+`, `xxintien+`, `xsut+`, `xnemtien+`' },
-            { name: ' Trạng thái ', value: '`xquay`, `xmu`, `xdiec`, `xoi`' }
-          );
-      } else if (selected === 'help_gambling') {
-        embed
-          .setTitle('7. Mini-Game & Cờ Bạc (Xu)')
-          .setDescription(
-            '• `xcash [@user]`: Xem số dư xu hiện tại.\n' +
-            '• `xdaily`: Điểm danh nhận **1,000 xu** mỗi 24 giờ.\n' +
-            '• `xbank <@user> <số_xu>`: Chuyển xu (Admin có thể cộng/trừ xu).\n' +
-            '• `xbkb <cược> [bo3|bo5]`: Kéo Búa Bao với Bot.\n' +
-            '• `xbkb <@user> <cược> [bo3|bo5]`: Thách đấu Kéo Búa Bao với người chơi khác.\n' +
-            '• `xmine <cược> [số_bom]`: Dò mìn 3×3 (mặc định 3 bom, tối đa 8 bom).\n' +
-            '• `xquay <cược> <màu>`: Vòng quay 4 màu — `xanh` (x2), `vang` (x3), `tim` (x5), `do` (x10).\n\n' +
-            '*Mẹo: Có thể gõ `all` thay cho số tiền để cược toàn bộ xu đang có.*'
+            '• `xstats [1|3|7|30]`: Xem biến động thành viên.
+' +
+            '• `xclaim <@user>`: Kiểm tra lịch sử trúng Giveaway trong 24h.'
           );
       }
 

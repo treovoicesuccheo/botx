@@ -47,19 +47,19 @@ module.exports = (client) => {
           }
         });
         client.serverVoices.set(guildId, { connection, isPermanent: command === 'joinv', channelId: targetVoiceChannel.id, masterName: message.member.displayName || message.author.username, afkTimer: null });
-        return message.reply('Em bé đến đây ạa >.<');
-      } catch (err) { console.error("Lỗi join voice:", err); return message.reply('❌ Lỗi, em bé hong vào rum đượcc'); }
+        return message.reply('Đã tham gia kênh thoại.');
+      } catch (err) { console.error("Lỗi join voice:", err); return message.reply('Không thể tham gia kênh thoại.'); }
     }
 
     if (command === 'out') {
       if (!isGAAdmin(message.member)) return message.reply('❌ **Bạn không có quyền!**');
       const guildId = message.guild.id;
       const existingVoice = client.serverVoices.get(guildId);
-      if (!existingVoice) return message.reply('❌ Em bé đang rảnh, không ở trong voice nào cả!');
+      if (!existingVoice) return message.reply('Bot hiện không ở trong kênh thoại nào.');
       existingVoice.connection.destroy();
       if (existingVoice.afkTimer) clearTimeout(existingVoice.afkTimer);
       client.serverVoices.delete(guildId);
-      return message.reply('Em bé đi đây ạ :c');
+      return message.reply('Đã rời kênh thoại.');
     }
   });
 };

@@ -49,7 +49,7 @@ module.exports = (client) => {
       if (!roleMention || !keyword) return message.reply('❌ **Cú pháp hợp lệ:** `xluu <@&id_role> <từ_khóa_lối_tắt>`');
       serverRoles[keyword] = roleMention.id;
       saveDB();
-      const embed = new EmbedBuilder().setTitle('❌ Đã Lưu Lối Tắt Role').setDescription(`• **Role:** <@&${roleMention.id}>\n• **Từ khóa lối tắt:** \`${keyword}\``).setColor(0xC7A9C9);
+      const embed = new EmbedBuilder().setTitle('❌ Đã Lưu Lối Tắt Role').setDescription(`• **Role:** <@&${roleMention.id}>\n• **Từ khóa lối tắt:** \`${keyword}\``).setColor(0xAEE7FF);
       return message.channel.send({ embeds: [embed] });
     }
 
@@ -71,7 +71,7 @@ module.exports = (client) => {
       if (!roleToAssign) return message.reply('❌ Role này không còn tồn tại trong server!');
       try {
         await targetMember.roles.add(roleToAssign);
-        const successEmbed = new EmbedBuilder().setTitle(' Cấp Role Thành Công').setDescription(`• **Thành viên:** <@${targetMember.id}>\n• **Đã cấp Role:** <@&${serverRoles[keyword]}>`).setColor(0x2ECC71);
+        const successEmbed = new EmbedBuilder().setTitle(' Cấp Role Thành Công').setDescription(`• **Thành viên:** <@${targetMember.id}>\n• **Đã cấp Role:** <@&${serverRoles[keyword]}>`).setColor(0xAEE7FF);
         return message.channel.send({ embeds: [successEmbed] });
       } catch (err) { return message.reply('❌ Lỗi: Bot không đủ quyền để cấp role này!'); }
     }
@@ -94,7 +94,7 @@ module.exports = (client) => {
       if (!roleToRemove) return message.reply('❌ Role này không còn tồn tại trong server!');
       try {
         await targetMember.roles.remove(roleToRemove);
-        const successEmbed = new EmbedBuilder().setTitle('❌ Gỡ Role Thành Công').setDescription(`• **Thành viên:** <@${targetMember.id}>\n• **Đã gỡ Role:** <@&${serverRoles[keyword]}>`).setColor(0xE74C3C);
+        const successEmbed = new EmbedBuilder().setTitle('❌ Gỡ Role Thành Công').setDescription(`• **Thành viên:** <@${targetMember.id}>\n• **Đã gỡ Role:** <@&${serverRoles[keyword]}>`).setColor(0xAEE7FF);
         return message.channel.send({ embeds: [successEmbed] });
       } catch (err) { return message.reply('❌ Lỗi: Bot không đủ quyền để gỡ role này!'); }
     }
@@ -103,7 +103,7 @@ module.exports = (client) => {
       if (!isGAAdmin(message.member)) return message.reply('❌ **Bạn không có quyền sử dụng lệnh này!**');
       const keywords = Object.keys(serverRoles);
       if (keywords.length === 0) return message.reply('❌ Hiện tại chưa có lối tắt Role nào được thiết lập ở server này.');
-      const listEmbed = new EmbedBuilder().setTitle('❌ Danh sách Lối Tắt Role').setColor(0xC7A9C9).setTimestamp();
+      const listEmbed = new EmbedBuilder().setTitle('❌ Danh sách Lối Tắt Role').setColor(0xAEE7FF).setTimestamp();
       let description = '';
       keywords.forEach((kw, index) => { description += `**${index + 1}.** Từ khóa: \`${kw}\` ❌ Role: <@&${serverRoles[kw]}>\n`; });
       listEmbed.setDescription(description);

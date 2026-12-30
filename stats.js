@@ -52,7 +52,7 @@ module.exports = (client) => {
       const statsEmbed = new EmbedBuilder()
         .setTitle(`❌ Thống Kê Biến Động Thành Viên (${days === 1 ? 'Hôm Nay' : `${days} Ngày Qua`})`)
         .setDescription(`• **Tổng số thành viên hiện tại:** \`${message.guild.memberCount} mem\`\n• **Số mem gia nhập :** \`+${totalJoined} mem\`\n• **Số mem rời đi :** \`-${totalLeft} mem\`\n• **Biến động thực tế:** \`${totalJoined - totalLeft >= 0 ? '+' : ''}${totalJoined - totalLeft} mem\``)
-        .setColor(0xC7A9C9).setFooter({ text: `Cập nhật theo mốc giờ Việt Nam (GMT+7)` });
+        .setColor(0xAEE7FF).setFooter({ text: `Cập nhật theo mốc giờ Việt Nam (GMT+7)` });
       return message.channel.send({ embeds: [statsEmbed] });
     }
   });

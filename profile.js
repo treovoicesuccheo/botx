@@ -19,7 +19,7 @@ module.exports = (client) => {
       const targetUser = await targetMember.user.fetch({ force: true }).catch(() => targetMember.user);
       const gAvatar = targetUser.displayAvatarURL({ dynamic: true, size: 1024 });
       const serverAvatar = targetMember.avatar ? targetMember.displayAvatarURL({ dynamic: true, size: 1024 }) : gAvatar;
-      const embed = new EmbedBuilder().setTitle(`❌ Hồ Sơ: ${targetUser.tag}`).setImage(serverAvatar).setDescription(`• **ID:** \`${targetUser.id}\`\n• **Chế độ:** \`Server (Avatar)\``).setColor(0xC7A9C9);
+      const embed = new EmbedBuilder().setTitle(`❌ Hồ Sơ: ${targetUser.tag}`).setImage(serverAvatar).setDescription(`• **ID:** \`${targetUser.id}\`\n• **Chế độ:** \`Server (Avatar)\``).setColor(0xAEE7FF);
       const authorId = message.author.id;
       const row = new ActionRowBuilder().addComponents(
         new ButtonBuilder().setCustomId(`prof_server_${targetUser.id}_${authorId}`).setLabel('Server').setStyle(ButtonStyle.Secondary).setDisabled(true),
@@ -42,7 +42,7 @@ module.exports = (client) => {
       const gBanner = user.bannerURL({ dynamic: true, size: 1024 });
       const sAvatar = member.avatar ? member.displayAvatarURL({ dynamic: true, size: 1024 }) : gAvatar;
       const sBanner = member.bannerURL({ dynamic: true, size: 1024 }) || gBanner;
-      const embed = new EmbedBuilder().setTitle(`❌ Hồ Sơ: ${user.tag}`).setColor(0xC7A9C9);
+      const embed = new EmbedBuilder().setTitle(`❌ Hồ Sơ: ${user.tag}`).setColor(0xAEE7FF);
       let b1, b2, b3;
       if (type === 'server') {
         embed.setImage(sAvatar).setDescription(`• **ID:** \`${userId}\`\n• **Chế độ:** \`Server (Avatar)\``);

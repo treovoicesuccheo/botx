@@ -54,7 +54,7 @@ module.exports = (client) => {
               totalMessagesScanned++;
               if (msg.createdTimestamp < oneDayAgo) { reachedTimeLimit = true; break; }
               const content = `${msg.content || ''} ${msg.embeds?.[0]?.description || ''} ${msg.embeds?.[0]?.title || ''}`;
-              if (content.includes(targetUser.id) && (content.includes('thắng lớn') || content.includes('Rượu vang được nâng lên') || content.toLowerCase().includes('chúc mừng'))) {
+              if (content.includes(targetUser.id) && (content.toLowerCase().includes('đã trúng') || content.toLowerCase().includes('chúc mừng') || content.toLowerCase().includes('người trúng mới'))) {
                 channelWins.push({ channelName: channel.name, botName: msg.author ? msg.author.username : 'Unknown Bot', prize: 'Phần thưởng Giveaway', jumpUrl: msg.url, time: `<t:${Math.floor(msg.createdTimestamp / 1000)}:R>` });
               }
             }
@@ -69,7 +69,7 @@ module.exports = (client) => {
         const embed = new EmbedBuilder()
           .setTitle(`❌ Thống Kê Claim Giveaway (24 Giờ Qua)`)
           .setDescription(`• **Thành viên:** <@${targetUser.id}>\n• **Đã quét:** \`${totalMessagesScanned} tin nhắn\`\n• **Tổng số giải trúng:** \`${winDetails.length} giải\`\n\n` + (winDetails.length > 0 ? winDetails.map((w, i) => `**${i + 1}.** Quà: **${w.prize}** — Kênh: \`#${w.channelName}\` — Từ bot **${w.botName}** (${w.time}) — [Xem tin gốc](${w.jumpUrl})`).join('\n') : `*Không tìm thấy lịch sử trúng GA nào trong 24h qua.*`))
-          .setColor(0xC7A9C9)
+          .setColor(0xAEE7FF)
           .setFooter({ text: `Yêu cầu bởi ${message.member.displayName}` });
         await waitMsg.edit({ content: null, embeds: [embed] });
       } catch (err) {

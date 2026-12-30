@@ -33,22 +33,22 @@ module.exports = (client) => {
           if (gaMessage.embeds.length > 0) {
             const newEmbed = EmbedBuilder.from(gaMessage.embeds[0]);
             if (newEmbed.data.description) {
-              newEmbed.setDescription(newEmbed.data.description.replace(/(\*\*Còn lại:\*\*|Còn lại:).*$/m, '**Còn lại:** Tiệc đã kết thúc'));
+              newEmbed.setDescription(newEmbed.data.description.replace(/(\*\*Còn lại:\*\*|Còn lại:).*$/m, '**Kết thúc:** Đã kết thúc'));
             }
             await gaMessage.edit({ embeds: [newEmbed] });
           }
-          return message.channel.send('˚₊‧⊹ Dạ tiệc kết thúc, món quà vẫn còn nằm lại trên bàn tiệc…. ⊹‧₊˚');
+          return message.channel.send('Giveaway đã kết thúc. Không có người tham gia hợp lệ.');
         }
         const winners = pickWinners(participants, winnerCount);
         const winnerMentions = winners.map(id => `<@${id}>`).join(', ');
         if (gaMessage.embeds.length > 0) {
           const newEmbed = EmbedBuilder.from(gaMessage.embeds[0]);
           if (newEmbed.data.description) {
-            newEmbed.setDescription(newEmbed.data.description.replace(/(\*\*Còn lại:\*\*|Còn lại:).*$/m, `**Còn lại:** Tiệc đã kết thúc\n**Người trúng:** ${winnerMentions}`));
+            newEmbed.setDescription(newEmbed.data.description.replace(/(\*\*Còn lại:\*\*|Còn lại:).*$/m, `**Kết thúc:** Đã kết thúc\n**Người trúng:** ${winnerMentions}`));
           }
           await gaMessage.edit({ embeds: [newEmbed] });
         }
-        return message.channel.send(`˚₊‧⊹ Rượu vang được nâng lên, xin chúc mừng ${winnerMentions} đã trở thành chủ nhân của món quà __**${prizeName}**__ ⊹‧₊˚`);
+        return message.channel.send(`Chúc mừng ${winnerMentions} đã trúng **${prizeName}**.`);
       } catch (err) {
         console.error("Lỗi xfend:", err);
         return message.reply('❌ Lỗi! Tin nhắn có thể đã bị xóa.');
@@ -78,10 +78,10 @@ module.exports = (client) => {
         if (gaMessage.embeds.length > 0) {
           const newEmbed = EmbedBuilder.from(gaMessage.embeds[0]);
           if (desc.includes('**Người trúng:**')) newEmbed.setDescription(desc.replace(/(\*\*Người trúng:\*\*).*$/m, `$1 ${winnerMentions}`));
-          else newEmbed.setDescription(desc.replace(/(\*\*Còn lại:\*\*|Còn lại:).*$/m, `**Còn lại:** Tiệc đã kết thúc\n**Người trúng:** ${winnerMentions}`));
+          else newEmbed.setDescription(desc.replace(/(\*\*Còn lại:\*\*|Còn lại:).*$/m, `**Kết thúc:** Đã kết thúc\n**Người trúng:** ${winnerMentions}`));
           await gaMessage.edit({ embeds: [newEmbed] });
         }
-        return message.channel.send(`˚₊‧⊹ Hương vị thay đổi, xin chúc mừng ${winnerMentions} trở thành chủ nhân mới của món quà…⊹‧₊˚`);
+        return message.channel.send(`Đã chọn lại người trúng mới: ${winnerMentions}.`);
       } catch (err) {
         console.error("Lỗi reroll:", err);
         return message.reply('❌ Lỗi Reroll!');
