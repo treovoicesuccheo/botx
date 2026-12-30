@@ -85,68 +85,49 @@ module.exports = (client) => {
         embed
           .setTitle('1. Quản trị')
           .setDescription(
-            '• `xclear <1-500>` (hoặc Reply): Xóa tin nhắn hàng loạt.
-' +
-            '• `xmute <@user> <thời_gian> [lý_do]`: Timeout thành viên.
-' +
-            '• `xunmute <@user> [lý_do]`: Gỡ timeout.
-' +
-            '• `xban <@user> [lý_do]`: Ban thành viên.
-' +
-            '• `xunban <user_id> [lý_do]`: Gỡ ban theo ID.
-' +
+            '• `xclear <1-500>` (hoặc Reply): Xóa tin nhắn hàng loạt.\n' +
+            '• `xmute <@user> <thời_gian> [lý_do]`: Timeout thành viên.\n' +
+            '• `xunmute <@user> [lý_do]`: Gỡ timeout.\n' +
+            '• `xban <@user> [lý_do]`: Ban thành viên.\n' +
+            '• `xunban <user_id> [lý_do]`: Gỡ ban theo ID.\n' +
             '• `xcam <từ>` / `xuncam <từ>` / `xlistcam`: Quản lý danh sách từ cấm.'
           );
       } else if (selected === 'help_ga') {
         embed
           .setTitle('2. Giveaway & Hoạt động')
           .setDescription(
-            '• `xga [@Role] <số_người> <thời_gian> <số_lượng> <quà>`: Tạo Giveaway.
-' +
-            '• `xend` (Reply tin GA): Kết thúc Giveaway sớm.
-' +
-            '• `xfend` (Reply tin GA): Ép kết thúc GA bị kẹt.
-' +
-            '• `xgarr` / `xreroll` (Reply tin GA): Chọn lại người trúng.
-' +
-            '• `xact`: Xem danh sách Event & Giveaway đang mở.
-' +
-            '• `xactev <nội_dung> <link>`: Thêm Event vào `xact`.
-' +
-            '• `xactga <nội_dung> <link>`: Thêm Giveaway vào `xact`.
-' +
+            '• `xga [@Role] <số_người> <thời_gian> <số_lượng> <quà>`: Tạo Giveaway.\n' +
+            '• `xend` (Reply tin GA): Kết thúc Giveaway sớm.\n' +
+            '• `xfend` (Reply tin GA): Ép kết thúc GA bị kẹt.\n' +
+            '• `xgarr` / `xreroll` (Reply tin GA): Chọn lại người trúng.\n' +
+            '• `xact`: Xem danh sách Event & Giveaway đang mở.\n' +
+            '• `xactev <nội_dung> <link>`: Thêm Event vào `xact`.\n' +
+            '• `xactga <nội_dung> <link>`: Thêm Giveaway vào `xact`.\n' +
             '• `xactxoa <nội_dung>`: Xóa mục khỏi `xact`.'
           );
       } else if (selected === 'help_role') {
         embed
           .setTitle('3. Role & Phản hồi tự động')
           .setDescription(
-            '• `xluu <@&role> <từ_khóa>`: Lưu lối tắt role.
-' +
-            '• `xadd <@user> <từ_khóa>` / `xxoa <@user> <từ_khóa>`: Cấp / gỡ role nhanh.
-' +
-            '• `xlistrole` / `xdelrole <từ_khóa>`: Xem / xóa lối tắt role.
-' +
-            '• `xres <từ_khóa> _ <nội_dung>`: Thêm Auto Response.
-' +
+            '• `xluu <@&role> <từ_khóa>`: Lưu lối tắt role.\n' +
+            '• `xadd <@user> <từ_khóa>` / `xxoa <@user> <từ_khóa>`: Cấp / gỡ role nhanh.\n' +
+            '• `xlistrole` / `xdelrole <từ_khóa>`: Xem / xóa lối tắt role.\n' +
+            '• `xres <từ_khóa> _ <nội_dung>`: Thêm Auto Response.\n' +
             '• `xdelres <từ_khóa>` / `xlistres`: Xóa / xem danh sách Auto Response.'
           );
       } else if (selected === 'help_profile') {
         embed
           .setTitle('4. Tiện ích')
           .setDescription(
-            '• `xavt` hoặc `xcheck [@user]`: Xem Avatar & Banner (Server / Global).
-' +
-            '• `xjoin` / `xjoinv` / `xout`: Vào / rời kênh thoại.
-' +
+            '• `xavt` hoặc `xcheck [@user]`: Xem Avatar & Banner (Server / Global).\n' +
+            '• `xjoin` / `xjoinv` / `xout`: Vào / rời kênh thoại.\n' +
             '• `xafk [lý_do]`: Bật trạng thái AFK.'
           );
       } else if (selected === 'help_stats') {
         embed
           .setTitle('5. Thống kê')
           .setDescription(
-            '• `xstats [1|3|7|30]`: Xem biến động thành viên.
-' +
+            '• `xstats [1|3|7|30]`: Xem biến động thành viên.\n' +
             '• `xclaim <@user>`: Kiểm tra lịch sử trúng Giveaway trong 24h.'
           );
       }
