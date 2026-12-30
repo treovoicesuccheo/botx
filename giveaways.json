@@ -118,15 +118,5 @@
     "winnerCount": 1,
     "roleId": null,
     "endsAt": 1798727203357
-  },
-  "1587848534584197263": {
-    "messageId": "1587848534584197263",
-    "guildId": "1531673915041120338",
-    "channelId": "1548026810858606723",
-    "hostId": "1247253243336069264",
-    "prize": "1 1m oowoo",
-    "winnerCount": 1,
-    "roleId": null,
-    "endsAt": 1798643891283
   }
 }
