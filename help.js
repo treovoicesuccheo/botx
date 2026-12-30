@@ -39,8 +39,8 @@ module.exports = (client) => {
             value: 'help_mod'
           },
           {
-            label: '2. Giveaway & Hoạt động',
-            description: 'Tạo, kết thúc, reroll Giveaway và quản lý xact',
+            label: '2. Giveaway',
+            description: 'Tạo, kết thúc và reroll Giveaway',
             value: 'help_ga'
           },
           {
@@ -55,7 +55,7 @@ module.exports = (client) => {
           },
           {
             label: '5. Thống kê',
-            description: 'Biến động thành viên và kiểm tra lịch sử trúng GA',
+            description: 'Xem biến động thành viên',
             value: 'help_stats'
           }
         ]);
@@ -94,16 +94,12 @@ module.exports = (client) => {
           );
       } else if (selected === 'help_ga') {
         embed
-          .setTitle('2. Giveaway & Hoạt động')
+          .setTitle('2. Giveaway')
           .setDescription(
-            '• `xga [@Role] <số_người> <thời_gian> <số_lượng> <quà>`: Tạo Giveaway.\n' +
+            '• `xga [@Role] <số_người> <thời_gian> <quà>`: Tạo Giveaway.\n' +
             '• `xend` (Reply tin GA): Kết thúc Giveaway sớm.\n' +
             '• `xfend` (Reply tin GA): Ép kết thúc GA bị kẹt.\n' +
-            '• `xgarr` / `xreroll` (Reply tin GA): Chọn lại người trúng.\n' +
-            '• `xact`: Xem danh sách Event & Giveaway đang mở.\n' +
-            '• `xactev <nội_dung> <link>`: Thêm Event vào `xact`.\n' +
-            '• `xactga <nội_dung> <link>`: Thêm Giveaway vào `xact`.\n' +
-            '• `xactxoa <nội_dung>`: Xóa mục khỏi `xact`.'
+            '• `xgarr` / `xreroll` (Reply tin GA): Chọn lại người trúng.'
           );
       } else if (selected === 'help_role') {
         embed
@@ -127,8 +123,7 @@ module.exports = (client) => {
         embed
           .setTitle('5. Thống kê')
           .setDescription(
-            '• `xstats [1|3|7|30]`: Xem biến động thành viên.\n' +
-            '• `xclaim <@user>`: Kiểm tra lịch sử trúng Giveaway trong 24h.'
+            '• `xstats [1|3|7|30]`: Xem biến động thành viên.'
           );
       }
 
