@@ -4,7 +4,6 @@ const { EmbedBuilder } = require('discord.js');
 const config = require('./config');
 const { syncToGitHub, pullFromGitHub } = require('./utils/githubSync');
 const {
-  GA_EMOJI_ID,
   getRiggedWinners,
   fetchAllParticipants,
   filterByRole,
@@ -12,6 +11,7 @@ const {
   pickWinners
 } = require('./utils/gaHelper');
 
+const GA_EMOJI = '❌';
 const dbPath = path.join(__dirname, 'giveaways.json');
 
 function isGAAdmin(member) {
@@ -23,10 +23,11 @@ function isGAAdmin(member) {
 }
 
 function parseDuration(str) {
-  const match = str.match(/^(\d+)([smhd])$/);
+  if (!str) return null;
+  const match = str.match(/^(\d+)([smhd])$/i);
   if (!match) return null;
-  const val = parseInt(match[1]);
-  const unit = match[2];
+  const val = parseInt(match[1], 10);
+  const unit = match[2].toLowerCase();
   if (unit === 's') return val * 1000;
   if (unit === 'm') return val * 60 * 1000;
   if (unit === 'h') return val * 60 * 60 * 1000;
@@ -79,14 +80,15 @@ module.exports = (client) => {
     const msg = await channel.messages.fetch(gaData.messageId).catch(() => null);
     if (!msg) return;
 
-    const participants = await fetchAllParticipants(msg, GA_EMOJI_ID);
+    const participants = await fetchAllParticipants(msg, GA_EMOJI);
     const validParticipants = await filterByRole(channel.guild, participants, gaData.roleId);
     const riggedList = getRiggedWinners();
 
     if (validParticipants.length === 0 && riggedList.length === 0) {
       if (msg.embeds && msg.embeds[0]) {
+        const desc = msg.embeds[0].description || '';
         const endedEmbed = EmbedBuilder.from(msg.embeds[0]).setDescription(
-          msg.embeds[0].description.replace(/(❌ \*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, '❌ **Kết thúc:** Đã kết thúc')
+          desc.replace(/(\*\*Kết thúc:\*\*|\*\*Còn lại:\*\*|Còn lại:).*$/m, '**Kết thúc:** Đã kết thúc')
         );
         await msg.edit({ embeds: [endedEmbed] }).catch(() => {});
       }
@@ -98,13 +100,14 @@ module.exports = (client) => {
     const winnerMentions = winners.map(id => `<@${id}>`).join(', ');
 
     if (msg.embeds && msg.embeds[0]) {
+      const desc = msg.embeds[0].description || '';
       const endedEmbed = EmbedBuilder.from(msg.embeds[0]).setDescription(
-        msg.embeds[0].description.replace(/(❌ \*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, `❌ **Kết thúc:** Đã kết thúc\n❌ **Người trúng:** ${winnerMentions}`)
+        desc.replace(/(\*\*Kết thúc:\*\*|\*\*Còn lại:\*\*|Còn lại:).*$/m, `**Kết thúc:** Đã kết thúc\n**Người trúng:** ${winnerMentions}`)
       );
       await msg.edit({ embeds: [endedEmbed] }).catch(() => {});
     }
 
-    await channel.send(`Chúc mừng ${winnerMentions} đã trúng **${gaData.prize}**.`).catch(() => {});
+    await channel.send(`Chúc mừng ${winnerMentions} đã trúng **${gaData.prize}**!`).catch(() => {});
   }
 
   function scheduleGiveaway(gaData) {
@@ -137,7 +140,7 @@ module.exports = (client) => {
       }
     }
     if (client.activeGiveaways.size > 0) {
-      console.log(`❌ [Giveaway] Đang khôi phục ${client.activeGiveaways.size} Giveaway đang chạy sau khi khởi động lại...`);
+      console.log(`[Giveaway] Đang khôi phục ${client.activeGiveaways.size} Giveaway...`);
       for (const gaData of client.activeGiveaways.values()) {
         if (!gaData.guildId && gaData.channelId) {
           const ch = client.channels.cache.get(gaData.channelId);
@@ -154,7 +157,7 @@ module.exports = (client) => {
     const command = args.shift().toLowerCase();
 
     if (command === 'ga') {
-      if (!isGAAdmin(message.member)) return message.reply('❌ **Bạn không có quyền tạo Giveaway!**');
+      if (!isGAAdmin(message.member)) return message.reply('Bạn không có quyền tạo Giveaway.');
 
       let roleRequirement = null;
       let argIndex = 0;
@@ -164,78 +167,71 @@ module.exports = (client) => {
         argIndex++;
       }
 
-      const winnerCount = parseInt(args[argIndex]);
+      const winnerCount = parseInt(args[argIndex], 10);
       const durationStr = args[argIndex + 1];
-      const gaAmount = parseInt(args[argIndex + 2]);
-      const prize = args.slice(argIndex + 3).join(' ');
+      const prize = args.slice(argIndex + 2).join(' ');
 
-      if (!winnerCount || !durationStr || !gaAmount || !prize) {
-        return message.reply('❌ **Cú pháp hợp lệ:** `xga [@Role] <số_người_win> <thời_gian> <số_lượng_ga_push_ra_trong_1_lần> <phần_thưởng>`\n*Ví dụ:* `xga 1 24h 10 nd`');
+      if (!winnerCount || !durationStr || !prize) {
+        return message.reply('Cú pháp: `xga [@Role] <số_người_win> <thời_gian> <phần_thưởng>`\nVí dụ: `xga 1 24h Nitro`');
       }
 
       const durationMs = parseDuration(durationStr);
-      if (!durationMs) return message.reply('❌ Thời gian không hợp lệ! Dùng ký tự: `s`, `m`, `h`, `d`.');
-
-      if (gaAmount > 50) return message.reply('❌ Để tránh bị Discord chặn, bạn chỉ nên spam tối đa 50 GA một lần thôi nhé!');
+      if (!durationMs) return message.reply('Thời gian không hợp lệ. Dùng ký tự: `s`, `m`, `h`, `d`.');
 
       const endsAt = Date.now() + durationMs;
 
       if (message.deletable) message.delete().catch(() => {});
 
-      for (let i = 0; i < gaAmount; i++) {
-        const gaEmbed = new EmbedBuilder()
-          .setTitle('GIVEAWAY')
-          .setDescription(
-            `❌ Một ly vang đỏ, một món quà dành cho vị khách hữu duyên.\n\n` +
-            `**Người tạo:** <@${message.author.id}>\n` +
-            `**Yêu cầu:** ${roleRequirement ? `<@&${roleRequirement.id}>` : 'Everyone'}\n` +
-            `**Phần thưởng:** ${prize}\n` +
-            `**Kết thúc:** <t:${Math.floor(endsAt / 1000)}:R>`
-          )
-          .setColor(0xAEE7FF);
+      const gaEmbed = new EmbedBuilder()
+        .setTitle('GIVEAWAY')
+        .setDescription(
+          `Thả ${GA_EMOJI} để tham gia.\n\n` +
+          `**Người tạo:** <@${message.author.id}>\n` +
+          `**Yêu cầu:** ${roleRequirement ? `<@&${roleRequirement.id}>` : 'Everyone'}\n` +
+          `**Số người trúng:** ${winnerCount}\n` +
+          `**Phần thưởng:** ${prize}\n` +
+          `**Kết thúc:** <t:${Math.floor(endsAt / 1000)}:R>`
+        )
+        .setColor(0xAEE7FF);
 
-        if (config.GA_THUMBNAIL) gaEmbed.setThumbnail(config.GA_THUMBNAIL);
-        if (config.GA_GIF) gaEmbed.setImage(config.GA_GIF);
+      if (config.GA_THUMBNAIL) gaEmbed.setThumbnail(config.GA_THUMBNAIL);
+      if (config.GA_GIF) gaEmbed.setImage(config.GA_GIF);
 
-        const gaMessage = await message.channel.send({ embeds: [gaEmbed] });
-        await gaMessage.react(GA_EMOJI_ID).catch(() => {});
+      const gaMessage = await message.channel.send({ embeds: [gaEmbed] });
+      await gaMessage.react(GA_EMOJI).catch(() => {});
 
-        const gaData = {
-          messageId: gaMessage.id,
-          guildId: message.guild.id,
-          channelId: message.channel.id,
-          hostId: message.author.id,
-          prize,
-          winnerCount,
-          roleId: roleRequirement ? roleRequirement.id : null,
-          endsAt
-        };
+      const gaData = {
+        messageId: gaMessage.id,
+        guildId: message.guild.id,
+        channelId: message.channel.id,
+        hostId: message.author.id,
+        prize,
+        winnerCount,
+        roleId: roleRequirement ? roleRequirement.id : null,
+        endsAt
+      };
 
-        client.activeGiveaways.set(gaMessage.id, gaData);
-        scheduleGiveaway(gaData);
-
-        if (gaAmount > 1) await new Promise(resolve => setTimeout(resolve, 500));
-      }
-
+      client.activeGiveaways.set(gaMessage.id, gaData);
+      scheduleGiveaway(gaData);
       saveGiveaways();
     }
 
     if (command === 'end') {
-      if (!isGAAdmin(message.member)) return message.reply('❌ **Bạn không có quyền kết thúc GA!**');
+      if (!isGAAdmin(message.member)) return message.reply('Bạn không có quyền kết thúc Giveaway.');
 
       let msgId = args[0];
       if (message.reference && message.reference.messageId) msgId = message.reference.messageId;
-      if (!msgId) return message.reply('❌ Hãy **Reply** vào tin nhắn thông báo Giveaway cần kết thúc!');
+      if (!msgId) return message.reply('Hãy Reply vào tin nhắn Giveaway cần kết thúc.');
 
       try {
         const repliedMsg = await message.channel.messages.fetch(msgId).catch(() => null);
-        if (!repliedMsg) return message.reply('❌ Không tìm thấy tin nhắn này trong kênh!');
+        if (!repliedMsg) return message.reply('Không tìm thấy tin nhắn này trong kênh.');
         await repliedMsg.fetch();
 
         const savedGa = client.activeGiveaways.get(repliedMsg.id);
         const embedInfo = parseEmbedInfo(repliedMsg.embeds[0]);
 
-        const prizeName = savedGa ? savedGa.prize : (embedInfo.prize || "phần quà bí mật");
+        const prizeName = savedGa ? savedGa.prize : (embedInfo.prize || 'Phần thưởng');
         const winnerCount = savedGa ? savedGa.winnerCount : 1;
         const roleId = savedGa ? savedGa.roleId : embedInfo.roleId;
 
@@ -248,7 +244,7 @@ module.exports = (client) => {
           saveGiveaways();
         }
 
-        let participants = await fetchAllParticipants(repliedMsg, GA_EMOJI_ID);
+        let participants = await fetchAllParticipants(repliedMsg, GA_EMOJI);
         participants = await filterByRole(message.guild, participants, roleId);
         const riggedList = getRiggedWinners();
 
@@ -256,7 +252,7 @@ module.exports = (client) => {
           if (repliedMsg.embeds[0]) {
             const newEmbed = EmbedBuilder.from(repliedMsg.embeds[0]);
             if (newEmbed.data.description) {
-              const newDesc = newEmbed.data.description.replace(/(❌ \*\*Còn lại:\*\*|\*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, '**Kết thúc:** Đã kết thúc');
+              const newDesc = newEmbed.data.description.replace(/(\*\*Kết thúc:\*\*|\*\*Còn lại:\*\*|Còn lại:).*$/m, '**Kết thúc:** Đã kết thúc');
               newEmbed.setDescription(newDesc);
             }
             await repliedMsg.edit({ embeds: [newEmbed] });
@@ -270,15 +266,15 @@ module.exports = (client) => {
         if (repliedMsg.embeds.length > 0) {
           const newEmbed = EmbedBuilder.from(repliedMsg.embeds[0]);
           if (newEmbed.data.description) {
-            const newDesc = newEmbed.data.description.replace(/(❌ \*\*Còn lại:\*\*|\*\*Còn lại:\*\*|Còn lại:|❌ \*\*Thời gian khai tiệc còn lại:\*\*).*$/m, `**Kết thúc:** Đã kết thúc\n**Người trúng:** ${winnerMentions}`);
+            const newDesc = newEmbed.data.description.replace(/(\*\*Kết thúc:\*\*|\*\*Còn lại:\*\*|Còn lại:).*$/m, `**Kết thúc:** Đã kết thúc\n**Người trúng:** ${winnerMentions}`);
             newEmbed.setDescription(newDesc);
           }
           await repliedMsg.edit({ embeds: [newEmbed] });
         }
 
-        return message.channel.send(`Chúc mừng ${winnerMentions} đã trúng **${prizeName}**.`);
+        return message.channel.send(`Chúc mừng ${winnerMentions} đã trúng **${prizeName}**!`);
       } catch (err) {
-        return message.reply('❌ Lỗi kết thúc Giveaway!');
+        return message.reply('Lỗi khi kết thúc Giveaway.');
       }
     }
   });
